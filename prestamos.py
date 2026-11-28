@@ -92,7 +92,14 @@ def devolver(prestamos, id_prestamo, fecha):
       "El préstamo 7 ya fue devuelto".
     - Si no, guarda la fecha en "devuelto".
     """
-    raise NotImplementedError("devolver() aún no está implementada")
+    for prestamo in prestamos:
+        if prestamo["id"] != id_prestamo:
+            continue
+        if prestamo["devuelto"] is not None:
+            raise ValueError(f"El préstamo {id_prestamo} ya fue devuelto")
+        prestamo["devuelto"] = fecha
+        return prestamo
+    raise ValueError(f"No existe el préstamo {id_prestamo}")
 
 
 def calcular_multa(prestamo):
