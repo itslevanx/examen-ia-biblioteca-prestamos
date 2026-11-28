@@ -9,7 +9,7 @@ from datetime import date
 
 import pytest
 
-from prestamos import calcular_multa, devolver, dias_de_atraso, prestar
+from prestamos import calcular_multa, devolver, dias_de_atraso, prestar, renovar
 
 HOY = date(2026, 11, 2)
 
@@ -181,3 +181,54 @@ def test_calcular_multa_en_centimos(fecha_devolucion, centimos):
 
     assert type(resultado) is int
     assert resultado == centimos
+
+
+@pytest.mark.parametrize("hoy", [date(2026, 11, 2), date(2026, 11, 3)])
+def test_renovar_extiende_siete_dias_desde_el_limite(hoy):
+    otro = prestamo(1, "L1", "Ana Quispe")
+    seleccionado = prestamo(7, "L7", "Carlos Huamán")
+    prestamos = [otro, seleccionado]
+
+    resultado = renovar(prestamos, 7, hoy)
+
+    assert resultado is seleccionado
+    assert seleccionado["fecha_limite"] == date(2026, 11, 10)
+    assert seleccionado["renovado"] is True
+    assert otro["fecha_limite"] == date(2026, 11, 3)
+    assert otro["renovado"] is False
+
+
+def test_renovar_id_inexistente_da_error():
+    with pytest.raises(ValueError, match="^No existe el préstamo 7$"):
+        renovar([], 7, HOY)
+
+
+def test_renovar_prestamo_devuelto_da_error():
+    devuelto = prestamo(7, "L7", "Ana Quispe", devuelto=HOY)
+
+    with pytest.raises(ValueError, match="^El préstamo 7 ya fue devuelto$"):
+        renovar([devuelto], 7, HOY)
+
+    assert devuelto["fecha_limite"] == date(2026, 11, 3)
+    assert devuelto["renovado"] is False
+
+
+def test_renovar_dos_veces_da_error():
+    renovado = prestamo(7, "L7", "Ana Quispe")
+    renovado["renovado"] = True
+
+    with pytest.raises(ValueError, match="^El préstamo 7 ya se renovó una vez$"):
+        renovar([renovado], 7, HOY)
+
+    assert renovado["fecha_limite"] == date(2026, 11, 3)
+    assert renovado["renovado"] is True
+
+
+def test_renovar_prestamo_vencido_da_error():
+    vencido = prestamo(7, "L7", "Ana Quispe")
+
+    with pytest.raises(ValueError, match="^El préstamo 7 está vencido y no se puede renovar$"):
+        renovar([vencido], 7, date(2026, 11, 4))
+
+    assert vencido["fecha_limite"] == date(2026, 11, 3)
+    assert vencido["renovado"] is False
