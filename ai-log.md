@@ -50,4 +50,4 @@
 
 - **Modelo y proveedor** — GPT‑6, OpenAI, mediante Codex.
 - **Qué hizo la IA** — Leyó la plantilla, redactó la memoria y la bitácora, preparó y revisó el plan, escribió los tests y las implementaciones, corrigió el cálculo de atraso, ejecutó las verificaciones y creó los commits.
-- **Qué hizo el estudiante en esta sesión** — Proporcionó el repositorio y la consigna, indicó el alcance y los hitos del flujo TDD pidió preparar la entrega y creó el repositorio público a partir de la plantilla. Las verificaciones descritas arriba fueron ejecutadas por el agente.
+- **Qué hizo el estudiante en esta sesión** — Proporcionó el repositorio y la consigna, indicó el alcance y los hitos del flujo TDD, pidió preparar la entrega y creó el repositorio público a partir de la plantilla. Las verificaciones descritas arriba fueron ejecutadas por el agente.
