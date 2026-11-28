@@ -135,3 +135,12 @@ def test_devolver_dos_veces_conserva_la_primera_fecha():
         devolver(prestamos, 7, date(2026, 11, 4))
 
     assert prestamos[0]["devuelto"] == primera_fecha
+
+
+def test_dias_de_atraso_devuelto_en_la_fecha_limite_es_0():
+    limite = date(2026, 11, 10)
+    assert dias_de_atraso(limite, limite) == 0
+
+
+def test_dias_de_atraso_devuelto_al_dia_siguiente_es_1():
+    assert dias_de_atraso(date(2026, 11, 10), date(2026, 11, 11)) == 1
